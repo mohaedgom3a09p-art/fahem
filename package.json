@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "serve": "python3 -m http.server 8300 --directory app"
+    "serve": "python3 -m http.server 8300"
   },
   "author": "Hassan El-Tahan",
   "license": "MIT"
