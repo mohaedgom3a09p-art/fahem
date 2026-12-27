@@ -73,6 +73,33 @@ function buildPrompt(kind, payload) {
       },
     ];
   }
+  if (kind === "polish") {
+    const summary = (payload.summary || []).slice(0, 20).map((line) => String(line).slice(0, 400));
+    const terms = (payload.terms || []).slice(0, 20).map((term) => String(term).slice(0, 60));
+    return [
+      {
+        role: "user",
+        parts: [
+          {
+            text: [
+              "دي ملاحظات محاضرة اتجمعت من تسجيل، ومعاها أهم المصطلحات.",
+              "رتّبها في ملخص منظم بالعربي المصري المبسط: من 4 لـ 7 نقط، كل نقطة سطر واحد قصير.",
+              "ابدأ كل نقطة بـ - وابدأها بالفكرة مش بكلمة عامة زي (المحاضرة بتتكلم عن).",
+              "ماتضيفش أي معلومة مش موجودة في النقط اللي تحت.",
+              "رد بـ JSON فقط: {\"summary\": \"- ...\\n- ...\"}",
+              "",
+              "الملاحظات:",
+              summary.join("\n"),
+              "",
+              "المصطلحات:",
+              terms.join(" · "),
+            ].join("\n"),
+          },
+        ],
+      },
+    ];
+  }
+
   const answers = payload.answers || [];
   return [
     {
@@ -107,7 +134,7 @@ async function callModel(env, model, contents, wantsJson) {
     contents,
     generationConfig: {
       temperature: wantsJson ? 0.4 : 0.7,
-      maxOutputTokens: 4096,
+      maxOutputTokens: wantsJson ? 2048 : 4096,
     },
   };
   if (wantsJson) body.generationConfig.responseMimeType = "application/json";
@@ -183,7 +210,11 @@ async function handle(request, env, kind) {
     return json({ error: "المحتوى لازم يكون JSON" }, 400, request, env);
   }
 
-  if (kind === "grade") {
+  if (kind === "polish") {
+    if (!Array.isArray(payload.summary) || payload.summary.length === 0) {
+      return json({ error: "مفيش ملخص يتحسن" }, 400, request, env);
+    }
+  } else if (kind === "grade") {
     if (!Array.isArray(payload.answers) || payload.answers.length === 0) {
       return json({ error: "مفيش إجابات تتصحح" }, 400, request, env);
     }
@@ -201,6 +232,7 @@ async function handle(request, env, kind) {
   }
 
   if (!wantsJson) return json({ explanation: result.text, model: result.model }, 200, request, env);
+
 
   const parsed = parseJson(result.text);
   if (!parsed) return json({ error: "الرد مش مفهوم، جرّب تاني", model: result.model }, 502, request, env);
@@ -230,6 +262,7 @@ export default {
     if (url.pathname === "/api/explain") return handle(request, env, "explain");
     if (url.pathname === "/api/questions") return handle(request, env, "questions");
     if (url.pathname === "/api/grade") return handle(request, env, "grade");
+    if (url.pathname === "/api/polish") return handle(request, env, "polish");
 
     return json({ error: "not found" }, 404, request, env);
   },

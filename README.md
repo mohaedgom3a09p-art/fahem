@@ -37,6 +37,9 @@ The API key lives as a Worker secret. It is never in the page, never in this rep
 | `/api/explain` | POST | `{"text": "..."}` | `{"explanation": "...", "model": "..."}` |
 | `/api/questions` | POST | `{"text": "...", "count": 8}` | `{"questions": [...], "model": "..."}` |
 | `/api/grade` | POST | `{"text": "...", "questions": [...], "answers": [...]}` | `{"results": [...], "score": 75, "review": [...], "model": "..."}` |
+| `/api/polish` | POST | `{"summary": ["..."], "terms": ["..."]}` | `{"summary": "- ...\n- ...", "model": "..."}` |
+
+`/api/polish` rewrites a summary that was already produced locally, for the lecture recorder at https://mohaedgom3a09p-art.github.io/mudhakkira/ . It exists so that project can offer a model-written version at the cost of one request instead of a whole session.
 
 CORS is restricted to the Pages origin plus localhost. Requests are capped at 60,000 characters.
 
