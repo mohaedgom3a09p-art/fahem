@@ -1,4 +1,5 @@
 const MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+const ATTEMPT_TIMEOUT_MS = 30000;
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
 const MAX_CHARS = 60000;
 
@@ -111,11 +112,21 @@ async function callModel(env, model, contents, wantsJson) {
   };
   if (wantsJson) body.generationConfig.responseMimeType = "application/json";
 
-  const response = await fetch(`${ENDPOINT}/${model}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-    body: JSON.stringify(body),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ATTEMPT_TIMEOUT_MS);
+  let response;
+  try {
+    response = await fetch(`${ENDPOINT}/${model}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch (error) {
+    clearTimeout(timer);
+    return { ok: false, status: 504, detail: "timed out after 30s" };
+  }
+  clearTimeout(timer);
 
   if (!response.ok) {
     const detail = await response.text();
@@ -136,7 +147,7 @@ async function askGemini(env, contents, wantsJson) {
     const result = await callModel(env, model, contents, wantsJson);
     if (result.ok) return { ...result, attempts };
     attempts.push({ model, status: result.status });
-    if (result.status !== 429 && result.status !== 503 && result.status !== 500 && result.status !== 502) {
+    if (result.status !== 429 && result.status !== 503 && result.status !== 500 && result.status !== 502 && result.status !== 504) {
       return { ok: false, status: result.status, detail: result.detail, attempts };
     }
   }
