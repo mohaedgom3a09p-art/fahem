@@ -1,0 +1,6 @@
+name = "fahem-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://mohaedgom3a09p-art.github.io,http://127.0.0.1:8300,http://localhost:8300"

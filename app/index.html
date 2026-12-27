@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07120f">
+<meta name="description" content="ارفع محاضرة، يشرحهالك بالعربي البسيط، ويسألك ويصححلك">
+<title>فاهم: اشرح، اسأل، صحّح</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="identity">
+      <img class="logo" src="./icon.svg" alt="">
+      <div>
+        <h1>فاهم</h1>
+        <p>ارفع محاضرة، يشرحهالك، ويسألك ويصححلك</p>
+      </div>
+    </div>
+    <div class="status" id="status">جاهز</div>
+  </div>
+</header>
+
+<main>
+  <section class="panel" id="source">
+    <div class="panel-head">
+      <h2>المحاضرة</h2>
+      <span id="chars">0 حرف</span>
+    </div>
+    <div class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.txt,.md" hidden>
+      <button class="ghost" id="pick">ارفع PDF أو ملف نص</button>
+      <button class="ghost" id="demo">جرّب بمحاضرة جاهزة</button>
+    </div>
+    <div class="hint-line" id="fileName">الملف بيتقرأ جوه المتصفح، وبس النص هو اللي بيتبعت للشرح.</div>
+    <textarea id="text" rows="5" placeholder="أو الصق نص المحاضرة هنا"></textarea>
+  </section>
+
+  <div class="steps">
+    <button class="step active" id="step1" disabled><b>1</b> الشرح</button>
+    <button class="step" id="step2" disabled><b>2</b> الأسئلة</button>
+    <button class="step" id="step3" disabled><b>3</b> التصحيح</button>
+  </div>
+
+  <button class="primary" id="explain">اشرحلي المحاضرة</button>
+
+  <section id="explainView" hidden>
+    <div class="panel-head"><h2>الشرح</h2><span id="explainModel"></span></div>
+    <article class="prose" id="explainBody"></article>
+    <button class="primary" id="makeQuestions">هات أسئلة على الكلام ده</button>
+  </section>
+
+  <section id="questionsView" hidden>
+    <div class="panel-head"><h2>الأسئلة</h2><span id="questionModel"></span></div>
+    <form id="questionForm"></form>
+    <button class="primary" id="grade">صحّح إجاباتي</button>
+  </section>
+
+  <section id="resultView" hidden>
+    <div class="panel-head"><h2>النتيجة</h2><span id="resultModel"></span></div>
+    <div class="score" id="score"></div>
+    <div id="results"></div>
+    <div class="panel-head"><h2>راجع إيه</h2><span></span></div>
+    <div id="review"></div>
+    <div class="adder export">
+      <button class="ghost" id="restart">محاضرة جديدة</button>
+      <button class="ghost" id="print">طباعة</button>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>إزاي بيشتغل</h2>
+    <ul>
+      <li>الملف بيتقرأ في المتصفح بـ pdf.js، والنص بس هو اللي بيتبعت. الملف نفسه ما بيترفعش على أي سيرفر.</li>
+      <li>النص بيروح لسيرفر صغير على كلاودفلير، وهو اللي بيكلم الموديل بمفتاح مخزّن عنده. المفتاح مش موجود في الصفحة ولا في الكود.</li>
+      <li>الشرح بالعربي المصري، ومبني على النص اللي انت رفعته بس. لو المحاضرة ناقصة، المفروض يقولك إنها ناقصة بدل ما يألف.</li>
+      <li>الأسئلة بتتولد من نفس المحتوى، والتصحيح بيقارن إجابتك بالنص مش بالحفظ.</li>
+      <li>لو الموديل الأساسي مشغول، بيبدّل لواحد تاني أوتوماتيك عشان الصفحة ما تقفش.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

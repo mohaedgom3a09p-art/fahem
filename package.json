@@ -1,0 +1,12 @@
+{
+  "name": "fahem",
+  "version": "1.0.0",
+  "description": "ارفع محاضرة، يشرحهالك بالعربي، ويسألك ويصححلك",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 8300 --directory app"
+  },
+  "author": "Hassan El-Tahan",
+  "license": "MIT"
+}

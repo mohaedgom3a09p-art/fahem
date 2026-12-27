@@ -1,0 +1,13 @@
+{
+  "name": "فاهم: اشرح، اسأل، صحّح",
+  "short_name": "فاهم",
+  "description": "ارفع محاضرة، يشرحهالك بالعربي البسيط، ويسألك ويصححلك",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07120f",
+  "theme_color": "#07120f",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
