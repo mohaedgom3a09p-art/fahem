@@ -106,7 +106,10 @@ async function readPdf(file) {
     const line = textContent.items.map((item) => item.str).join(" ");
     pages.push(line);
   }
-  return pages.join("\n\n");
+  return pages
+    .join("\n\n")
+    .normalize("NFKC")
+    .replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "");
 }
 
 async function handleFile(file) {
