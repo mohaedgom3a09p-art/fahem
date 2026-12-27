@@ -83,6 +83,7 @@ function markdown(text) {
 
 function inline(text) {
   return text
+    .replace(/([A-Za-z][A-Za-z0-9+/#._-]*)/g, "<bdi>$1</bdi>")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/`(.+?)`/g, "<code>$1</code>")
     .replace(/^\s*---+\s*$/, "");

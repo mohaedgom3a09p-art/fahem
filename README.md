@@ -6,6 +6,8 @@ Upload a lecture PDF. Get a plain Egyptian Arabic explanation of it, then questi
 
 **Live:** https://mohaedgom3a09p-art.github.io/fahem/
 
+![The explanation of a real lecture PDF](screenshots/explain.png)
+
 ## The problem
 
 Studying from a lecture PDF is passive. You read it, you feel like you understood it, and the exam shows you did not. Making your own questions takes longer than reading, and there is nobody to mark them.
@@ -18,6 +20,8 @@ fahem closes that loop in three steps: explain, test, mark.
 2. **Explain.** The text goes to a small Cloudflare Worker, which calls Gemini with a prompt that pins it to the source: plain Egyptian Arabic, key ideas, a common confusion, an example, and an instruction to say when the text is missing something instead of inventing it.
 3. **Questions.** A second call asks for a mix of multiple-choice and short-answer questions, as JSON, answerable only from the text.
 4. **Grade.** A third call sends the questions, the model answers and the student's answers, and returns a verdict, a score out of 10 and one line of feedback per question, plus the three things to review.
+
+![Grading, with what was missed](screenshots/grade.png)
 
 The API key lives as a Worker secret. It is never in the page, never in this repo, and the browser never talks to Google directly.
 
